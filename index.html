@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>語彙バトル</title>
@@ -37,7 +37,7 @@
   }
   button{font:inherit;cursor:pointer}
   .app{
-    position:relative; margin:0 auto; width:min(520px,100vw); height:100dvh;
+    position:relative; margin:0 auto; width:min(520px,100vw); height:var(--app-h,100dvh);
     box-shadow:0 0 60px rgba(0,0,0,.65);
     background:var(--brown-900);
   }
@@ -127,7 +127,7 @@
   /* ---------- バトル ---------- */
   #battleView{background:var(--brown-950)}
   .boss-zone{
-    position:relative;flex:0 0 41dvh;overflow:hidden;background:#0d0602;
+    position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#0d0602;
     border-bottom:3px solid var(--brown-950);
   }
   .boss-zone img.boss{
@@ -210,7 +210,7 @@
   .timer-fill.low{background:linear-gradient(90deg,#d92b2b,#ff7b6b)}
 
   .control-zone{
-    flex:none;padding:8px 10px 9px;
+    flex:none;padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:
       radial-gradient(360px 160px at 50% 0%, rgba(255,250,225,.7), rgba(255,250,225,0) 70%),
       linear-gradient(180deg,var(--parchment-2) 0%,var(--parchment) 100%);
@@ -241,29 +241,26 @@
   .message.good{color:#2e6b1e}
   .input-row{display:flex;gap:8px;margin-top:2px}
   .input-box{
-    flex:1;min-width:0;height:54px;display:flex;align-items:center;
+    flex:1;min-width:0;height:54px;display:flex;align-items:stretch;
     background:#fffdf4;border:3px solid var(--brown-800);border-radius:2px;
     box-shadow:inset 0 3px 0 rgba(122,82,32,.25);
-    padding:0 10px 0 0;overflow:hidden;
+    padding:0;overflow:hidden;
   }
+  .input-box:focus-within{border-color:var(--red);box-shadow:0 0 0 2px rgba(201,151,28,.65), inset 0 3px 0 rgba(122,82,32,.25)}
   .input-box.shake{animation:shake .3s ease}
   @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .topic-prefix{
-    flex:none;height:100%;display:flex;align-items:center;padding:0 10px;margin-right:8px;
+    flex:none;display:flex;align-items:center;padding:0 10px;
     background:linear-gradient(180deg,#8f1616,#6e0f0f);color:#ffeec4;
     font-size:1.35rem;font-weight:900;letter-spacing:.06em;
     border-right:3px solid var(--brown-950);
   }
-  .typed{
-    font-size:1.35rem;font-weight:900;letter-spacing:.06em;color:var(--ink);
-    white-space:nowrap;overflow:hidden;
+  .word-input{
+    flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;
+    font:inherit;font-size:1.25rem;font-weight:900;letter-spacing:.06em;color:var(--ink);
+    padding:0 10px;
   }
-  .typed-placeholder{color:#b49b6d;font-size:.95rem;font-weight:900;white-space:nowrap}
-  .cursor{
-    flex:none;width:3px;height:1.5em;margin-left:3px;background:var(--red);
-    animation:blink 1s steps(1) infinite;
-  }
-  @keyframes blink{50%{opacity:0}}
+  .word-input::placeholder{color:#b49b6d;font-size:.95rem;font-weight:900}
   .act-btn{
     flex:none;height:54px;white-space:nowrap;border-radius:2px;border:3px solid var(--brown-950);
     font-weight:900;letter-spacing:.06em;
@@ -272,31 +269,13 @@
   .act-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,240,200,.35)}
   .act-btn:disabled{opacity:.45}
   .stock-btn{
-    width:88px;font-size:.9rem;letter-spacing:0;color:var(--ink);
-    background:linear-gradient(180deg,#f4e7c0,#dfc384);
-  }
-  .attack-btn{
-    width:72px;font-size:1.15rem;color:#ffeec4;text-shadow:0 2px 0 rgba(0,0,0,.55);
+    width:108px;font-size:1.1rem;color:#ffeec4;text-shadow:0 2px 0 rgba(0,0,0,.55);
     background:linear-gradient(180deg,#c22a24,#8f1616 60%,#6e0f0f);
   }
-
-  .keyboard{
-    flex:1;min-height:0;display:grid;
-    grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);
-    gap:4px;padding:7px 7px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:linear-gradient(180deg,var(--brown-900),var(--brown-950));
+  .input-hint{
+    margin:6px 0 0;text-align:center;color:var(--ink-soft);
+    font-size:.78rem;font-weight:900;letter-spacing:.04em;
   }
-  .key{
-    border-radius:2px;border:2px solid var(--brown-950);
-    background:linear-gradient(180deg,#f6ead0 0%,#e6d2a0 100%);
-    color:var(--ink);font-size:clamp(1rem,4.6vw,1.3rem);font-weight:900;
-    box-shadow:0 3px 0 rgba(0,0,0,.6);
-    display:grid;place-items:center;padding:0;min-height:0;
-    touch-action:manipulation;user-select:none;-webkit-user-select:none;
-  }
-  .key:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.6);background:#fff3d0}
-  .key.fn{background:linear-gradient(180deg,#7a5226,#5a3a1c);color:#ffeec4;font-size:clamp(.95rem,4.2vw,1.2rem)}
-  .keyboard.locked .key{opacity:.55}
 
   /* ---------- 結果 ---------- */
   .result-back{
@@ -320,7 +299,7 @@
   .result-panel .plain{min-height:48px;font-size:1rem;margin-top:10px}
 
   @media (prefers-reduced-motion:reduce){
-    .boss-zone.hit img.boss,.input-box.shake,.cursor{animation:none}
+    .boss-zone.hit img.boss,.input-box.shake{animation:none}
     .cutin.show{animation:none;opacity:1}
     .hp-fill{transition:none}
   }
@@ -350,10 +329,9 @@
     <div class="parchment how-panel">
       <h2>遊び方</h2>
       <ul class="how-rules">
-        <li>お題は<b>2文字</b>。入力欄のお題に続けて続きを打とう。お題から始まる<b>名詞</b>だけ有効だよ（読み3文字以上）。</li>
-        <li><b>10ターン</b>制、1ターンは<b>10秒</b>。言葉1つでダメージ。倒せなければ負けだよ。</li>
-        <li>魔王は毎ターン攻撃カードで条件を出す。その条件に合う言葉で答えよう。</li>
-        <li><b>ストック</b>はターンを消費しないよ。条件に合ったストックは<b>自動で発動</b>して反撃になるよ。</li>
+        <li>お題は<b>2文字</b>。入力欄のお題に続けて続きを打とう。PCはキーボード、スマホはスマホのキーボードで入力できるよ。お題から始まる<b>名詞</b>だけ有効だよ（読み3文字以上）。</li>
+        <li><b>10ターン</b>制、1ターンは<b>10秒</b>。時間内に言葉をどんどん<b>ストック</b>しよう（Enterでもストックできるよ）。</li>
+        <li>魔王は毎ターン攻撃カードで条件を出す。条件に合うストックは<b>自動で発動</b>して反撃になるよ（1つで1ダメージ、魔王のHPは20）。色々な種類の言葉を貯めよう。</li>
         <li>カードは手札3枚から<b>自動で1枚</b>発動し、補充されるよ。使った言葉は再使用不可。お題はお題チェンジ以外ずっと同じだよ。</li>
       </ul>
       <div class="how-cards">
@@ -375,7 +353,7 @@
             <li><b>秒数アップ</b>／制限時間+5秒</li>
             <li><b>相手の手札を見る</b>／魔王の手札が見える</li>
             <li><b>文字の半分開示</b>／言葉の前半が見える</li>
-            <li><b>攻撃力2倍</b>／言葉が2倍効く</li>
+            <li><b>攻撃力2倍</b>／次の反撃が2倍効く</li>
             <li><b>お題チェンジ</b>／お題変更・ストック消滅（約5%）</li>
             <li><b>ノーマル</b>／効果なし（約50%）</li>
           </ul>
@@ -411,19 +389,17 @@
         <div class="stock-list" id="stockList"></div>
       </div>
       <div class="message" id="message" aria-live="polite"></div>
-      <div class="input-row">
-        <div class="input-box" id="inputBox" role="textbox" aria-label="言葉の続きをひらがなで入力" tabindex="0">
+      <form class="input-row" id="inputRow">
+        <div class="input-box" id="inputBox">
           <span class="topic-prefix" id="topicPrefix">かん</span>
-          <span class="typed" id="typedText"></span>
-          <span class="typed-placeholder" id="typedPlaceholder">つづきを入力</span>
-          <span class="cursor" aria-hidden="true"></span>
+          <input class="word-input" id="wordInput" type="text" placeholder="つづきを入力"
+                 aria-label="言葉の続きをひらがなで入力" enterkeyhint="done"
+                 autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" />
         </div>
-        <button class="act-btn stock-btn" id="stockBtn" type="button">ストック</button>
-        <button class="act-btn attack-btn" id="attackBtn" type="button">攻撃</button>
-      </div>
+        <button class="act-btn stock-btn" id="stockBtn" type="submit">ストック</button>
+      </form>
+      <p class="input-hint">Enterでもストックできるよ。貯めた言葉が魔王の条件に合うと自動で反撃！</p>
     </div>
-
-    <div class="keyboard" id="keyboard" aria-label="ひらがなキーボード"></div>
   </section>
 
   <!-- ======== 結果 ======== -->
@@ -433,7 +409,7 @@
       <p class="result-text" id="resultText"></p>
       <div class="result-stats">
         <div class="r-stat"><div class="v" id="statTurns">0</div><div class="k">ターン</div></div>
-        <div class="r-stat"><div class="v" id="statWords">0</div><div class="k">答えた言葉</div></div>
+        <div class="r-stat"><div class="v" id="statWords">0</div><div class="k">ストックした言葉</div></div>
         <div class="r-stat"><div class="v" id="statCounters">0</div><div class="k">ストック発動</div></div>
       </div>
       <button class="sq-btn primary" id="rematchBtn" type="button">もう一戦</button>
@@ -446,8 +422,10 @@
 "use strict";
 /* ============================================================
    語彙バトル — 魔王戦
-   10ターン / 1ターン10秒 / 魔王HP20 / 言葉1つで1ダメージ
-   魔王の攻撃カード（お題チェンジ以外）が毎ターン条件を出す。
+   10ターン / 1ターン10秒 / 魔王HP20 / ストック発動1つで1ダメージ
+   入力は端末のキーボード（PCは物理、スマホは画面キーボード）。
+   できるのはストックのみ（Enterでもストック）。
+   魔王の攻撃カード（お題チェンジ以外）が毎ターン条件を出し、
    条件に合うストック言葉は自動で発動して反撃になる。
    サポートカードは手札3枚から自動で1枚発動し、補充される。
    辞書：名詞のみ、読みはひらがな3文字以上、お題は2文字。
@@ -2199,14 +2177,15 @@ function renderStock(){
       if(e&&e.reading.indexOf(G.topic)===0){
         G.typed=e.reading.slice(G.topic.length);
         renderInput(); sfx("key");
+        $("wordInput").focus({preventScroll:true});
       }
     });
   });
 }
 function renderInput(){
   $("topicPrefix").textContent=G?G.topic:"";
-  $("typedText").textContent=G?G.typed:"";
-  $("typedPlaceholder").style.display=(G&&G.typed)?"none":"";
+  var input=$("wordInput"), value=G?G.typed:"";
+  if(!composing&&input.value!==value) input.value=value;
 }
 function renderBattle(){
   $("turnLabel").textContent=G.turn+" / "+TURN_MAX+"ターン";
@@ -2215,9 +2194,7 @@ function renderBattle(){
   renderStock(); renderInput();
 }
 function setInputLocked(locked){
-  $("keyboard").classList.toggle("locked",locked);
   $("stockBtn").disabled=locked;
-  $("attackBtn").disabled=locked;
 }
 function bossHit(){
   var z=$("bossZone");
@@ -2283,6 +2260,7 @@ function startMatch(){
   $("resultBack").classList.remove("show");
   showScreen("battleView");
   startTurn();
+  $("wordInput").focus({preventScroll:true});
 }
 function damage(amount){
   G.hp=Math.max(0,G.hp-amount);
@@ -2292,7 +2270,6 @@ function damage(amount){
 function startTurn(){
   G.turn++;
   G.typed="";
-  G.double=false;
   G.phase="cutin";
   setInputLocked(true);
 
@@ -2321,13 +2298,14 @@ function startTurn(){
     fired.forEach(function(e){ G.used[e.id]=true; });
     if(fired.length){
       G.stats.counters+=fired.length;
-      notes.push("ストックの「"+fired.map(function(e){return e.reading;}).join("」「")+"」が自動で発動！");
+      notes.push("ストックの「"+fired.map(function(e){return e.reading;}).join("」「")+"」が自動で発動！"
+        +(G.double?"攻撃力2倍でダメージ2倍！":""));
     }
   }
 
   renderBattle();
   showCutin(CARD_NAME[attack]);
-  if(fired.length){ damage(fired.length); sfx("counter"); }
+  if(fired.length){ damage(fired.length*(G.double?2:1)); G.double=false; sfx("counter"); }
   if(G.hp<=0){
     setMessage(notes.join(" "),"good");
     later(function(){ endMatch(true); },1100);
@@ -2339,7 +2317,7 @@ function startTurn(){
   var skipTurn=false;
   if(support==="double"){
     G.double=true;
-    notes.push("攻撃力2倍が発動！このターンの言葉が2倍効くよ。");
+    notes.push("攻撃力2倍が発動！次の反撃が2倍効くよ。");
     sfx("support");
   }else if(support==="secondsUp"){
     limit+=5000;
@@ -2364,7 +2342,7 @@ function startTurn(){
   }
 
   if(notes.length===0){
-    notes.push("お題「"+G.topic+"」から始まる言葉で攻撃しよう。");
+    notes.push("お題「"+G.topic+"」から始まる言葉をストックしよう。");
   }
   setMessage(notes.join(" "),fired.length?"good":"");
   renderBattle();
@@ -2375,7 +2353,7 @@ function startTurn(){
     G.phase="answer";
     setInputLocked(false);
     startTimer(limit);
-    $("inputBox").focus({preventScroll:true});
+    if(document.activeElement!==$("wordInput")) $("wordInput").focus({preventScroll:true});
   },1150);
 }
 function halfRevealHint(){
@@ -2406,69 +2384,60 @@ function onTimeout(){
   stopTimer();
   $("timerNum").textContent="0.0";
   $("timerFill").style.width="0%";
-  setMessage("時間切れ！このターンは攻撃できなかった…","err");
-  sfx("error");
+  setMessage("時間切れ！魔王の次の攻撃が来るよ。","");
   later(advanceTurn,1000);
 }
+/* 入力の正規化：カタカナ→ひらがな、空白除去、お題込みで打ってもOK */
+function normalizeTyped(text){
+  var t=toHiragana(text||"").replace(/[\s　]/g,"");
+  if(G&&t.indexOf(G.topic)===0) t=t.slice(G.topic.length);
+  return t;
+}
 /* 入力した言葉の検証。OKなら辞書エントリ、NGなら理由文字列 */
-function validateWord(forStock){
-  var full=G.topic+G.typed;
-  if(!G.typed) return {error:"言葉の続きを入力してね。"};
+function validateWord(){
+  var cont=normalizeTyped(G.typed);
+  if(!cont) return {error:"言葉の続きを入力してね。"};
+  var full=G.topic+cont;
   var entries=byReading[full]||[];
   if(!entries.length) return {error:"「"+full+"」は辞書にない言葉だよ。"};
   var unused=entries.filter(function(e){return !G.used[e.id];});
   if(!unused.length) return {error:"「"+full+"」はもう使った言葉だよ。"};
-  if(forStock){
-    var stocked=unused.filter(function(e){return G.stock.indexOf(e)>=0;});
-    if(stocked.length===unused.length) return {error:"「"+full+"」はもうストックしてあるよ。"};
-    return {entry:unused.filter(function(e){return G.stock.indexOf(e)<0;})[0]};
-  }
-  var ok=unused.filter(function(e){return constraintOk(e,G.constraint);});
-  if(!ok.length){
-    return {error:"「"+full+"」は「"+CARD_NAME[G.constraint]+"」の条件に合わないよ。"};
-  }
-  return {entry:ok[0]};
+  var stocked=unused.filter(function(e){return G.stock.indexOf(e)>=0;});
+  if(stocked.length===unused.length) return {error:"「"+full+"」はもうストックしてあるよ。"};
+  return {entry:unused.filter(function(e){return G.stock.indexOf(e)<0;})[0]};
 }
 function shakeInput(){
   var b=$("inputBox");
   b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
 }
-function submitAttack(){
-  if(!G||G.phase!=="answer") return;
-  var v=validateWord(false);
-  if(v.error){ setMessage(v.error,"err"); shakeInput(); sfx("error"); return; }
-  var e=v.entry;
-  G.used[e.id]=true;
-  G.stock=G.stock.filter(function(s){return s.id!==e.id;});
-  G.stats.words++;
-  G.typed="";
-  G.phase="cutin";
-  setInputLocked(true);
-  stopTimer();
-  setMessage("「"+e.written+"（"+e.reading+"）」が命中！","good");
-  damage(G.double?2:1);
-  sfx("hit");
-  renderBattle();
-  later(advanceTurn,950);
-}
 function submitStock(){
   if(!G||G.phase!=="answer") return;
+  G.typed=$("wordInput").value;
   if(G.stock.length>=STOCK_MAX){
     setMessage("ストックはいっぱいだよ（"+STOCK_MAX+"個まで）。","err");
-    shakeInput(); sfx("error"); return;
+    shakeInput(); sfx("error");
+    $("wordInput").focus({preventScroll:true});
+    return;
   }
-  var v=validateWord(true);
-  if(v.error){ setMessage(v.error,"err"); shakeInput(); sfx("error"); return; }
+  var v=validateWord();
+  if(v.error){
+    setMessage(v.error,"err"); shakeInput(); sfx("error");
+    $("wordInput").focus({preventScroll:true});
+    return;
+  }
   G.stock.push(v.entry);
+  G.stats.words++;
   G.typed="";
-  setMessage("「"+v.entry.reading+"」をストックしたよ。条件が合えば自動で発動するよ。","good");
+  setMessage("「"+v.entry.reading+"」をストックしたよ（"+G.stock.length+"/"+STOCK_MAX+"）。条件が合えば自動で発動するよ。","good");
   sfx("stock");
   renderBattle();
+  $("wordInput").focus({preventScroll:true});
 }
 function endMatch(win){
   stopTimer();
   G.phase="over";
   setInputLocked(true);
+  $("wordInput").blur();
   $("resultTitle").textContent=win?"勝利！":"敗北…";
   $("resultTitle").className="result-title"+(win?" win":"");
   $("resultText").textContent=win
@@ -2481,62 +2450,41 @@ function endMatch(win){
   sfx(win?"win":"lose");
 }
 
-/* ---------- ひらがなキーボード ---------- */
-var KEY_ROWS=[
-  "あいうえおかきくけこ",
-  "さしすせそたちつてと",
-  "なにぬねのはひふへほ",
-  "まみむめもやゆよらり",
-  "るれろわをんーっゃゅ",
-  "ょぁぃぅぇぉゎ゛゜⌫"
-];
-var DAKUTEN={
-  "か":"が","き":"ぎ","く":"ぐ","け":"げ","こ":"ご",
-  "さ":"ざ","し":"じ","す":"ず","せ":"ぜ","そ":"ぞ",
-  "た":"だ","ち":"ぢ","つ":"づ","て":"で","と":"ど",
-  "は":"ば","ひ":"び","ふ":"ぶ","へ":"べ","ほ":"ぼ",
-  "ば":"ぱ","び":"ぴ","ぶ":"ぷ","べ":"ぺ","ぼ":"ぽ",
-  "う":"ゔ"
-};
-var HANDAKUTEN={"は":"ぱ","ひ":"ぴ","ふ":"ぷ","へ":"ぺ","ほ":"ぽ"};
-(function buildKeyboard(){
-  var kb=$("keyboard");
-  KEY_ROWS.forEach(function(row){
-    row.split("").forEach(function(ch){
-      var b=document.createElement("button");
-      b.type="button";
-      b.className="key"+(("゛゜⌫".indexOf(ch)>=0)?" fn":"");
-      b.textContent=ch;
-      b.setAttribute("aria-label",ch==="⌫"?"一文字消す":ch==="゛"?"濁点":ch==="゜"?"半濁点":ch);
-      b.addEventListener("click",function(){ pressKey(ch); });
-      kb.appendChild(b);
-    });
+/* ---------- ネイティブ入力（PCは物理キーボード、スマホは画面キーボード） ---------- */
+var composing=false, lastCompositionEnd=0;
+(function setupNativeInput(){
+  var input=$("wordInput");
+  input.addEventListener("compositionstart",function(){ composing=true; });
+  input.addEventListener("compositionend",function(){
+    composing=false;
+    lastCompositionEnd=Date.now();
+    if(G) G.typed=input.value;
+  });
+  input.addEventListener("input",function(){
+    if(G) G.typed=input.value;
+  });
+  /* Enterでストック。IME変換確定のEnterではストックしない */
+  input.addEventListener("keydown",function(ev){
+    if(ev.key!=="Enter") return;
+    if(composing||ev.isComposing||ev.keyCode===229) return;
+    ev.preventDefault();
+    if(Date.now()-lastCompositionEnd<60) return;
+    submitStock();
+  });
+  /* ストックボタン／スマホキーボードの確定キー */
+  $("inputRow").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    submitStock();
   });
 })();
-function pressKey(ch){
-  if(!G||G.phase!=="answer") return;
-  if(ch==="⌫"){
-    G.typed=G.typed.slice(0,-1);
-  }else if(ch==="゛"||ch==="゜"){
-    if(!G.typed) return;
-    var last=G.typed.slice(-1);
-    var map=(ch==="゛")?DAKUTEN:HANDAKUTEN;
-    if(map[last]) G.typed=G.typed.slice(0,-1)+map[last];
-    else return;
-  }else{
-    if(G.typed.length>=12) return;
-    G.typed+=ch;
-  }
-  sfx("key");
-  renderInput();
+/* スマホのキーボードが出ても入力欄が見えるよう高さを合わせる */
+function syncAppHeight(){
+  var h=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  document.documentElement.style.setProperty("--app-h",h+"px");
 }
-document.addEventListener("keydown",function(ev){
-  if(!$("battleView").classList.contains("active")) return;
-  if(!G||G.phase!=="answer") return;
-  if(ev.key==="Backspace"){ ev.preventDefault(); pressKey("⌫"); }
-  else if(ev.key==="Enter"){ ev.preventDefault(); submitAttack(); }
-  else if(/^[ぁ-ゖー]$/.test(ev.key)){ pressKey(ev.key); }
-});
+window.addEventListener("resize",syncAppHeight);
+if(window.visualViewport) window.visualViewport.addEventListener("resize",syncAppHeight);
+syncAppHeight();
 
 /* ---------- ボタン ---------- */
 $("startBtn").addEventListener("click",function(){ sfx("support"); startMatch(); });
@@ -2544,11 +2492,10 @@ $("howBtn").addEventListener("click",function(){ showScreen("howView"); });
 $("howBackBtn").addEventListener("click",function(){ showScreen("homeView"); });
 $("quitBtn").addEventListener("click",function(){
   clearTimers(); G=null;
+  $("wordInput").blur();
   $("resultBack").classList.remove("show");
   showScreen("homeView");
 });
-$("attackBtn").addEventListener("click",submitAttack);
-$("stockBtn").addEventListener("click",submitStock);
 $("rematchBtn").addEventListener("click",startMatch);
 $("resultHomeBtn").addEventListener("click",function(){
   $("resultBack").classList.remove("show");

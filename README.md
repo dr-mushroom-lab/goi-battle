@@ -29,6 +29,11 @@
 
 公開サイト: https://dr-mushroom-lab.github.io/goi-battle/
 
+## 今後の課題
+
+- 辞書をもっと増やす（現在は約22,000語）。
+- 魔王の特殊効果を見直す。
+
 ## ライセンス
 
 MIT License。詳細は `LICENSE` を参照。
